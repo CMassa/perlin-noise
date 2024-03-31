@@ -1,4 +1,4 @@
-#include "perlin.h"
+#include "../include/perlin.h"
 
 Perlin::Perlin() {
     // Ken Perlin permutation from 0-255
@@ -22,7 +22,6 @@ Perlin::Perlin() {
     };
 
     // Initialize doubled permutation array
-    permutation = new int[512];
     for (int i=0; i<256; ++i) 
         permutation[256+i] = permutation[i] = basePermutation[i];
 }
@@ -59,8 +58,8 @@ double Perlin::perlin(double x, double y, double z) {
         zi = (int)z & 255;
 
     // Find relative of point in cube
-    double xf = x-(int)x;
-        yf = y-(int)y;
+    double xf = x-(int)x,
+        yf = y-(int)y,
         zf = z-(int)z;
 
     // Get faded curves
@@ -70,9 +69,9 @@ double Perlin::perlin(double x, double y, double z) {
 
     int a  = permutation[xi]     + yi,
         aa = permutation[a]      + zi,
-        ab = permutation[a + 1]  + zi;
-        b  = permutation[xi + 1] + yi;
-        ba = permutation[b]      + zi;
+        ab = permutation[a + 1]  + zi,
+        b  = permutation[xi + 1] + yi,
+        ba = permutation[b]      + zi,
         bb = permutation[b + 1]  + zi;
 
     return lerp(w,
@@ -94,7 +93,7 @@ double Perlin::perlin(double x, double y, double z) {
                     lerp(u,
                         grad(permutation[ab + 1], xf,   yf-1, zf-1),
                         grad(permutation[bb + 1], xf-1, yf-1, zf-1)
-                    ),
+                    )
                 )
             );
 }
