@@ -28,6 +28,21 @@ Perlin::Perlin() {
 
 Perlin::~Perlin() {}
 
+double Perlin::octave(double x, double y, double z, int octaves, double persistence) {
+    double total = 0;
+    double frequency = 1;
+    double amplitude = 1;
+    double maxValue = 0;
+    for (auto i=0; i<octaves; ++i) {
+        total += perlin(x * frequency, y * frequency, z * frequency) * amplitude;
+        maxValue += amplitude;
+        amplitude *= persistence;
+        frequency *= 2;
+    }
+    return total / maxValue;
+}
+
+
 double Perlin::fade(double t) {
     // 6t^5 - 15t^4 + 10t^3
     return t * t * t * (t * (t * 6.0f - 15.0f) + 10.0f);
