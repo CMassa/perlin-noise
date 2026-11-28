@@ -1,8 +1,10 @@
 #pragma once
+#include <iostream>
+#include <cmath>
 
 class Perlin {
 
-    int permutation[512];
+    unsigned int permutation[512];
 
     public:
         Perlin();

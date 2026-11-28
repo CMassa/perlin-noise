@@ -22,8 +22,8 @@ Perlin::Perlin() {
     };
 
     // Initialize doubled permutation array
-    for (int i=0; i<256; ++i) 
-        permutation[256+i] = permutation[i] = basePermutation[i];
+    for (int i = 0; i < 256; ++i) 
+        permutation[256 + i] = permutation[i] = basePermutation[i];
 }
 
 Perlin::~Perlin() {}
@@ -33,8 +33,9 @@ double Perlin::octave(double x, double y, double z, int octaves, double persiste
     double frequency = 1;
     double amplitude = 1;
     double maxValue = 0;
-    for (auto i=0; i<octaves; ++i) {
-        total += perlin(x * frequency, y * frequency, z * frequency) * amplitude;
+    for (auto i = 0; i < octaves; ++i) {
+        double noise = perlin(x * frequency, y * frequency, z * frequency);
+        total += noise * amplitude;
         maxValue += amplitude;
         amplitude *= persistence;
         frequency *= 2;
@@ -63,24 +64,24 @@ double Perlin::grad(int hash, double x, double y, double z) {
     else v = z;                             // Two MSB are different from each other
 
     // Negate u and v depending on two LSB (0b0001 / 0b0010) and sum them
-    return ((h&1) == 0 ? u : -u) + ((h&2) == 0 ? v : -v); 
+    return ((h & 1) == 0 ? u : -u) + ((h & 2) == 0 ? v : -v); 
 }
 
 double Perlin::perlin(double x, double y, double z) {
     // Find unit cube
-    int xi = (int)x & 255,
-        yi = (int)y & 255,
-        zi = (int)z & 255;
+    int xi = (int) floor(x) & 255,
+        yi = (int) floor(y) & 255,
+        zi = (int) floor(z) & 255;
 
     // Find relative of point in cube
-    double xf = x-(int)x,
-        yf = y-(int)y,
-        zf = z-(int)z;
+    double xf = x - floor(x),
+        yf = y - floor(y),
+        zf = z - floor(z);
 
     // Get faded curves
-    double u = fade(x),
-        v = fade(y),
-        w = fade(z);
+    double u = fade(xf),
+        v = fade(yf),
+        w = fade(zf);
 
     int a  = permutation[xi]     + yi,
         aa = permutation[a]      + zi,

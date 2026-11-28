@@ -1,3 +1,11 @@
+# Editor / IDE settings
 .vscode/
+.vs/
+
+# CMake build output
 build/
 CMakeCache.txt
+CMakeUserPresets.json
+
+# vcpkg packages (rebuilt from vcpkg.json)
+vcpkg_installed/
